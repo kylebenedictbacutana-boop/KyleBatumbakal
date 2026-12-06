@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Attendance Monitoring System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-mark">📚</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSubtitle">Sign in to manage student attendance.</p>
+      <form id="authForm">
+        <label>Username<input id="authUsername" autocomplete="username" required minlength="3" placeholder="Enter username"></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></label>
+        <button class="primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">Don't have an account?</span> <button type="button" id="authToggle">Create account</button></p>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <p class="auth-note">Demo version: accounts are stored in this browser only. Do not reuse an important password.</p>
+    </div>
+  </section>
+  <div id="appShell" hidden>
+    <div class="account-bar"><span>Signed in as <b id="signedInUser"></b></span><button id="logoutBtn" class="ghost">Log out</button></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Student Attendance<br>Monitoring System</h1>
+        <p>Mark attendance, review history, and catch high absences early.</p>
+      </div>
+      <button id="themeBtn" class="ghost" aria-label="Toggle dark mode">🌙 Dark mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats"></section>
+    <section id="alerts" class="alerts" aria-live="polite"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="students">Students</button>
+      <button class="tab" data-tab="attendance">Take attendance</button>
+      <button class="tab" data-tab="history">History</button>
+      <button class="tab" data-tab="settings">Alert rules</button>
+    </nav>
+
+    <!-- STUDENTS -->
+    <section class="panel active" id="students">
+      <form id="studentForm" class="card form-row" autocomplete="off">
+        <label>Student ID<input id="sid" placeholder="e.g. 2024-0153" required></label>
+        <label>Full name<input id="sname" placeholder="e.g. Maria Santos" required></label>
+        <label>Section<input id="ssec" placeholder="e.g. BSIT 2-A" required></label>
+        <button class="primary" type="submit">Add student</button>
+      </form>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Section</th><th>Attendance</th><th>Absences</th><th>Status</th><th></th></tr></thead>
+          <tbody id="studentBody"></tbody>
+        </table>
+        <p class="empty" id="studentEmpty">No students yet. Add your first student above.</p>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="panel" id="attendance">
+      <div class="card toolbar">
+        <label>Date<input type="date" id="attDate"></label>
+        <button class="ghost" id="allPresent">Mark all present</button>
+        <button class="primary" id="saveAtt">Save attendance</button>
+      </div>
+      <div class="card" id="attList"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel" id="history">
+      <div class="card toolbar">
+        <label>Student
+          <select id="histStudent"></select>
+        </label>
+        <label>Date<input type="date" id="histDate"></label>
+        <button class="ghost" id="clearFilter">Clear filters</button>
+      </div>
+      <div id="histList"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel" id="settings">
+      <form id="settingsForm" class="card form-row">
+        <label>Warn when absences reach<input type="number" id="maxAbs" min="1" max="50" required></label>
+        <label>Warn when attendance falls below (%)<input type="number" id="minPct" min="1" max="100" required></label>
+        <button class="primary" type="submit">Save rules</button>
+      </form>
+      <p class="note">Present and late count as attended. Excused days are left out of the percentage.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
